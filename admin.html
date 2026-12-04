@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#59402F">
+<title>Studio dashboard — rumahkardus.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#59402f;--muted:#80634d;--cream:#fff1d5;--card:#e8c49c;--earth:#ad8568;--gold:#f4c66b;--line:#d7b998}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.55 'DM Sans',sans-serif}header{background:var(--ink);color:var(--cream)}.nav{max-width:1150px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font:700 24px 'Space Grotesk',sans-serif;letter-spacing:-1px}a{color:inherit}main{max-width:1150px;margin:auto;padding:36px 24px 70px}h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.2;margin:0 0 12px}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-2px}h2{font-size:24px}p{margin:0 0 16px}.kicker{font-weight:700;letter-spacing:2px;font-size:11px;color:var(--muted);margin-bottom:8px}.panel{background:#fff8e8;border:1px solid var(--line);padding:24px;border-radius:18px;box-shadow:0 10px 32px #59402f0d}.login{max-width:440px;margin:40px auto}.intro{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.stat{background:var(--card);padding:16px;border-radius:14px}.stat strong{display:block;font:700 32px 'Space Grotesk'}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700}input:not([type=checkbox]),textarea,select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:white;font:inherit}textarea{resize:vertical;min-height:100px}button{font:700 13px 'DM Sans',sans-serif;cursor:pointer;border:1px solid transparent;border-radius:10px;padding:11px 14px;background:var(--ink);color:var(--cream)}button:disabled{opacity:.6;cursor:wait}.secondary{background:transparent;border-color:var(--line);color:var(--ink)}.danger{background:transparent;color:#9b3030;border-color:#dfb1a4}.primary{background:var(--gold);color:var(--ink)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button[aria-selected=true]{background:var(--ink);color:var(--cream)}.item{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.item:last-child{border-bottom:0}.item h3{font-size:18px;margin-bottom:5px}.meta,.hint{font-size:13px;color:var(--muted)}.message{padding:12px 15px;border:1px solid var(--line);border-radius:10px;margin-bottom:16px;white-space:pre-wrap;overflow-wrap:anywhere}.message.error{color:#8b2828;background:#fff0e8}.message.ok{color:#285536;background:#eef5e9}.check{display:flex;align-items:center;gap:8px}.check input{accent-color:var(--ink);width:18px;height:18px}footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:24px 14px}.panel{padding:18px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:25px}}@media(max-width:390px){.fields{grid-template-columns:1fr}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+</head>
+<body>
+<header><div class="nav"><span class="brand">📦 rumahkardus.</span><a href="./index.html">← Public website</a></div></header>
+<main>
+<div id="message" class="message" role="status" aria-live="polite">Checking session…</div>
+<section class="panel login" id="login" hidden><div class="kicker">PRIVATE STUDIO</div><h1>Welcome back.</h1><p>Masuk dengan akun admin Supabase yang telah didaftarkan.</p><form id="loginForm"><label>Email<input id="email" type="email" autocomplete="username" required></label><br><label>Password<input id="password" type="password" autocomplete="current-password" required></label><div class="actions"><button class="primary" type="submit">Sign in →</button></div></form><p class="hint" style="margin-top:16px">Tidak tersedia pendaftaran publik.</p></section>
+<section id="dashboard" hidden>
+<div class="intro"><div><div class="kicker">RUMAHKARDUS. / STUDIO CONTROL</div><h1>Studio dashboard.</h1><p id="identity" class="hint"></p></div><button id="logout" class="secondary">Sign out</button></div>
+<div class="stats"><div class="stat"><strong id="total">0</strong>Projects</div><div class="stat"><strong id="published">0</strong>Published</div><div class="stat"><strong id="logs">0</strong>Devlogs</div></div>
+<div class="tabs" role="tablist"><button id="projectTab" role="tab" aria-selected="true">Projects</button><button id="logTab" class="secondary" role="tab" aria-selected="false">Devlogs</button><button class="secondary" id="refresh">Refresh</button></div>
+<div id="projects" class="layout">
+<section class="panel"><h2>Project library</h2><p class="hint">Pilih Edit untuk mengubah proyek. Unpublish menyembunyikan proyek dari katalog.</p><div id="projectList"></div></section>
+<section class="panel"><h2 id="projectHeading">New project</h2><form id="projectForm"><div class="fields">
+<label>Project code<input name="project_code" required placeholder="RK-003"></label><label>Name<input name="name" required></label>
+<label>Genre<input name="genre"></label><label>Status<input name="status" list="statusOptions" value="In Development" required></label><datalist id="statusOptions"><option>In Development</option><option>Early Alpha</option><option>Beta</option><option>Released</option><option>On Hold</option><option>Cancelled</option></datalist>
+<label>Source platform<input name="source_platform"></label><label>Target platform<input name="target_platform" value="Android"></label><label>Version<input name="version" value="0.1.0"></label><label>Progress estimate (%)<input name="progress" type="number" min="0" max="100" step="1" placeholder="Unknown"></label>
+<label>Minimum Android<input name="android_version"></label><label>Architecture<input name="architecture" value="ARM64"></label>
+<label class="full">Description<textarea name="description"></textarea></label><label class="full">Cover URL (HTTPS)<input type="url" name="cover_url"></label><label class="full">GitHub URL (HTTPS)<input type="url" name="github_url"></label><label class="full">Authorized release URL (HTTPS)<input type="url" name="download_url"></label>
+<label class="full check"><input type="checkbox" name="published">Publish to public catalog</label></div><div class="actions"><button class="primary" type="submit">Save project</button><button class="secondary" type="button" id="clearProject">New / Clear</button></div></form></section></div>
+<div id="devlogs" class="layout" hidden><section class="panel"><h2>Development logs</h2><p class="hint">Draft dan published devlog.</p><div id="logList"></div></section><section class="panel"><h2 id="logHeading">New devlog</h2><form id="logForm"><div class="fields"><label class="full">Project<select name="project_id" id="logProject"><option value="">General studio update</option></select></label><label class="full">Title<input name="title" required></label><label class="full">Version<input name="version"></label><label class="full">Content<textarea name="content" required rows="8"></textarea></label><label class="full check"><input type="checkbox" name="published">Mark as published</label></div><div class="actions"><button type="submit" class="primary">Save devlog</button><button type="button" id="clearLog" class="secondary">New / Clear</button></div><p class="hint" style="margin-top:12px">Devlog disimpan di database. Tampilan devlog publik akan ditambahkan pada tahap berikutnya.</p></form></section></div>
+</section>
+</main><footer>rumahkardus. — Old games. New homes. · Admin v0.3</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let projects=[],logs=[],projectId=null,logId=null,adminId=null,busy=false;
+const pf=$('projectForm'),lf=$('logForm');
+function say(text,kind=''){const el=$('message');el.textContent=text;el.className='message '+kind;el.hidden=!text;}
+function showLogin(){adminId=null;projects=[];logs=[];clearProject();clearLog();$('projectList').replaceChildren();$('logList').replaceChildren();$('logProject').replaceChildren(new Option('General studio update',''));$('identity').textContent='';$('dashboard').hidden=true;$('login').hidden=false;}
+function errorText(e){return e?.message||String(e);}
+function clearProject(){projectId=null;pf.reset();$('projectHeading').textContent='New project';}
+function clearLog(){logId=null;lf.reset();$('logHeading').textContent='New devlog';}
+function tab(which){const isProject=which==='project';$('projects').hidden=!isProject;$('devlogs').hidden=isProject;$('projectTab').setAttribute('aria-selected',String(isProject));$('logTab').setAttribute('aria-selected',String(!isProject));}
+function check(result){if(result.error)throw result.error;return result.data;}
+async function task(fn){if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);try{await fn();}catch(e){say(errorText(e),'error');}finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);}}
+async function authorize(user){
+ if(!user){showLogin();say('');return false;}
+ const membership=check(await db.from('admins').select('user_id').eq('user_id',user.id).maybeSingle());
+ if(!membership){await db.auth.signOut({scope:'local'});showLogin();say('Akses ditolak: UID akun belum tercatat di tabel admins.','error');return false;}
+ adminId=user.id;$('identity').textContent='Signed in as '+(user.email||'administrator');$('login').hidden=true;$('dashboard').hidden=false;return true;
+}
+async function load(){
+ if(!adminId)throw new Error('Login admin diperlukan.');
+ const results=await Promise.all([db.from('projects').select('*').order('created_at',{ascending:false}),db.from('devlogs').select('*').order('created_at',{ascending:false})]);
+ const p=check(results[0]),l=check(results[1]);projects=p||[];logs=l||[];draw();
+}
+function button(label,fn,cls='secondary'){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.addEventListener('click',fn);return b;}
+function item(title,meta){const e=document.createElement('article');e.className='item';const h=document.createElement('h3');h.textContent=title;const m=document.createElement('p');m.className='meta';m.textContent=meta;const a=document.createElement('div');a.className='actions';e.append(h,m,a);return {e,a};}
+function draw(){
+ $('total').textContent=projects.length;$('published').textContent=projects.filter(p=>p.published).length;$('logs').textContent=logs.length;
+ const pl=$('projectList'),ll=$('logList'),sel=$('logProject'),selected=sel.value;pl.replaceChildren();ll.replaceChildren();sel.replaceChildren(new Option('General studio update',''));
+ for(const p of projects){sel.add(new Option(p.project_code+' — '+p.name,p.id));const {e,a}=item(p.name,[p.project_code,p.status,p.progress==null?'Progress unknown':p.progress+'%',p.published?'Published':'Draft'].join(' · '));a.append(button('Edit',()=>editProject(p)),button(p.published?'Unpublish':'Publish',()=>task(async()=>{await write('projects',p.id,{published:!p.published});say('Project visibility updated.','ok');})),button('Delete',()=>remove('projects',p.id,p.name),'danger'));pl.append(e);}
+ if(!projects.length)pl.textContent='No projects yet.';sel.value=projects.some(p=>p.id===selected)?selected:'';
+ for(const l of logs){const p=projects.find(p=>p.id===l.project_id);const {e,a}=item(l.title,[p?.name||'General update',l.version||'',l.published?'Published':'Draft'].filter(Boolean).join(' · '));a.append(button('Edit',()=>editLog(l)),button(l.published?'Unpublish':'Publish',()=>task(async()=>{await write('devlogs',l.id,{published:!l.published});say('Devlog visibility updated.','ok');})),button('Delete',()=>remove('devlogs',l.id,l.title),'danger'));ll.append(e);}
+ if(!logs.length)ll.textContent='No devlogs yet.';
+}
+function fill(form,obj){for(const el of form.elements){if(!el.name)continue;if(el.type==='checkbox')el.checked=Boolean(obj[el.name]);else el.value=obj[el.name]??'';}}
+function editProject(p){projectId=p.id;fill(pf,p);$('projectHeading').textContent='Edit '+p.project_code;pf.scrollIntoView({behavior:'smooth',block:'center'});}
+function editLog(l){logId=l.id;fill(lf,l);$('logHeading').textContent='Edit devlog';lf.scrollIntoView({behavior:'smooth',block:'center'});}
+function values(form){const out={};for(const el of form.elements){if(!el.name)continue;out[el.name]=el.type==='checkbox'?el.checked:el.value.trim()||null;}return out;}
+function verifyUrls(obj){for(const key of ['cover_url','github_url','download_url']){if(obj[key]&&new URL(obj[key]).protocol!=='https:')throw new Error(key+' harus menggunakan HTTPS.');}}
+async function write(table,id,data){if(!adminId)throw new Error('Login admin diperlukan.');const q=id?db.from(table).update(data).eq('id',id):db.from(table).insert(data);check(await q.select('id').single());await load();}
+function remove(table,id,name){const warning=table==='projects'?'\nSemua devlog terkait juga akan terhapus.':'';if(!confirm('Hapus permanen '+name+'?'+warning))return;task(async()=>{if(!adminId)throw new Error('Login admin diperlukan.');check(await db.from(table).delete().eq('id',id).select('id').single());if(table==='projects'){clearProject();clearLog();}else clearLog();await load();say('Deleted.','ok');});}
+pf.addEventListener('submit',e=>{e.preventDefault();task(async()=>{const data=values(pf);if(!data.name||!data.project_code||!data.status)throw new Error('Code, name, and status wajib diisi.');data.progress=data.progress===null?null:Number(data.progress);if(data.progress!==null&&(!Number.isInteger(data.progress)||data.progress<0||data.progress>100))throw new Error('Progress harus 0–100.');verifyUrls(data);await write('projects',projectId,data);clearProject();say('Project saved.','ok');});});
+lf.addEventListener('submit',e=>{e.preventDefault();task(async()=>{const data=values(lf);if(!data.title||!data.content)throw new Error('Title dan content wajib diisi.');await write('devlogs',logId,data);clearLog();say('Devlog saved.','ok');});});
+$('clearProject').onclick=clearProject;$('clearLog').onclick=clearLog;$('projectTab').onclick=()=>tab('project');$('logTab').onclick=()=>tab('log');$('refresh').onclick=()=>task(async()=>{await load();say('Database refreshed.','ok');});
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();task(async()=>{const password=$('password').value;$('password').value='';const data=check(await db.auth.signInWithPassword({email:$('email').value.trim(),password}));if(await authorize(data.user)){await load();say('Admin access verified.','ok');}});});
+$('logout').onclick=()=>task(async()=>{const result=await db.auth.signOut({scope:'local'});showLogin();if(result.error)throw result.error;say('Signed out.','ok');});
+async function init(){if(typeof db==='undefined'){say('config.js atau Supabase library gagal dimuat. Pastikan file berada di folder yang sama.','error');return;}db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){showLogin();}});await task(async()=>{const {session}=check(await db.auth.getSession());if(!session){showLogin();say('');return;}const {user}=check(await db.auth.getUser());if(await authorize(user)){await load();say('Admin access verified.','ok');}});}
+init();
+</script>
+</body>
+</html>
