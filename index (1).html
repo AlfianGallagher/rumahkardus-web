@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#AD8568">
+<title>rumahkardus. — Old games. New homes.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--earth:#AD8568;--earth2:#C49A78;--card:#E8C49C;--cream:#FFF1D5;--gold:#F4C66B;--ink:#59402F;--muted:#80634d;--dark:#493426;--line:rgba(89,64,47,.15);--shadow:0 16px 40px rgba(70,43,25,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--earth);color:var(--cream);font-family:"DM Sans",sans-serif}button,input,select{font:inherit}a{color:inherit;text-decoration:none}.container{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(89,64,47,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,241,213,.12)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font:700 21px "Space Grotesk";letter-spacing:-.8px}.mark{width:34px;height:34px;border-radius:11px;background:var(--gold);display:grid;place-items:center;color:var(--ink);font-size:19px}.links{display:flex;gap:26px;align-items:center;font-size:13px;font-weight:700;color:rgba(255,241,213,.8)}.links a:hover{color:var(--gold)}.menu{display:none;background:none;border:0;color:var(--cream);font-size:24px}
+.btn{border:0;border-radius:13px;padding:12px 17px;font-weight:800;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:.2s}.btn:hover{transform:translateY(-2px)}.gold{background:var(--gold);color:var(--ink)}.outline{background:transparent;border:1px solid rgba(255,241,213,.35);color:var(--cream)}
+.hero{padding:66px 0 58px;background:linear-gradient(125deg,#AD8568,#C49A78);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:380px;height:380px;border:1px solid rgba(255,241,213,.2);border-radius:50%;right:-100px;top:-210px}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;z-index:1}.eyebrow{display:inline-block;border:1px solid rgba(255,241,213,.3);border-radius:99px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:1px}h1,h2,h3,p{margin-top:0}h1{font:700 clamp(42px,6vw,66px)/1.04 "Space Grotesk";letter-spacing:-2.6px;margin:20px 0 16px;max-width:650px}.hero p{max-width:540px;line-height:1.75;color:rgba(255,241,213,.88);font-size:15px}.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}.hero-art{height:250px;display:grid;place-items:center;position:relative}.parcel{width:220px;height:165px;background:linear-gradient(145deg,#E8C49C,#C49A78);border-radius:12px 12px 18px 18px;transform:rotate(-5deg);box-shadow:0 25px 45px rgba(67,43,27,.25);position:relative}.parcel:before{content:"";position:absolute;left:0;right:0;top:-28px;height:54px;background:#F0D2AA;clip-path:polygon(0 55%,50% 0,100% 55%,50% 100%)}.parcel:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:18px;transform:translateX(-50%);background:rgba(89,64,47,.12)}.parcel-label{position:absolute;z-index:2;top:65px;left:50%;transform:translateX(-50%) rotate(5deg);color:var(--ink);font:700 16px "Space Grotesk";text-align:center}.parcel-label small{display:block;font:700 8px "DM Sans";letter-spacing:2px;margin-top:4px}
+.section{padding:55px 0;background:var(--cream);color:var(--ink);min-height:450px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}.kicker{font-size:10px;letter-spacing:1.6px;color:var(--muted);font-weight:800;margin-bottom:8px}h2{font:700 clamp(28px,4vw,36px)/1.1 "Space Grotesk";letter-spacing:-1px;margin-bottom:8px}.sub{font-size:13px;color:var(--muted);margin:0;line-height:1.6}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.field{border:1px solid rgba(89,64,47,.18);background:#fff8eb;border-radius:12px;padding:12px 14px;color:var(--ink);outline:none}.field:focus{border-color:#a57955;box-shadow:0 0 0 3px rgba(173,133,104,.16)}.search{flex:1;min-width:190px}select.field{min-width:145px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.game{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 16px rgba(70,43,25,.06);transition:.2s}.game:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.cover{height:170px;background:linear-gradient(135deg,#8d6b50,#d7ad83);display:grid;place-items:center;position:relative;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}.placeholder{font:700 23px "Space Grotesk";color:rgba(255,241,213,.9);text-align:center;padding:20px}.tag{position:absolute;left:11px;top:11px;background:var(--cream);color:var(--ink);padding:6px 9px;border-radius:99px;font-size:10px;font-weight:800}.info{padding:16px}.info h3{font:700 17px "Space Grotesk";margin:0 0 7px}.desc{font-size:11px;line-height:1.55;color:#77583f;min-height:34px;margin:0 0 13px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.chip{font-size:10px;font-weight:700;color:#684b36;background:rgba(255,241,213,.7);padding:6px 8px;border-radius:7px}.bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.size{font-size:10px;font-weight:700;color:#77583f}.download{background:var(--ink);color:var(--cream);border:0;border-radius:10px;padding:10px 12px;font-size:11px;font-weight:800}.download:disabled{opacity:.5;cursor:not-allowed}.state{grid-column:1/-1;background:rgba(232,196,156,.45);padding:30px;border-radius:16px;text-align:center;color:var(--muted);line-height:1.6}.about{padding:38px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.about-card{border:1px solid var(--line);border-radius:15px;padding:18px;background:rgba(255,241,213,.45)}.about-card b{display:block;font:700 15px "Space Grotesk";margin:8px 0}.about-card p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+footer{background:var(--dark);padding:32px 0;color:rgba(255,241,213,.8)}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footlinks{display:flex;gap:20px;font-size:12px}.copy{font-size:10px;color:rgba(255,241,213,.5);margin-top:20px}.modal{position:fixed;inset:0;background:rgba(40,27,18,.72);z-index:30;display:none;place-items:center;padding:18px}.modal.show{display:grid}.modal-card{background:var(--cream);color:var(--ink);width:min(650px,100%);max-height:90vh;overflow:auto;border-radius:20px;position:relative}.modal-cover{height:220px;background:linear-gradient(135deg,#8d6b50,#d7ad83);display:grid;place-items:center;overflow:hidden}.modal-cover img{width:100%;height:100%;object-fit:cover}.modal-body{padding:22px}.modal-body p{font-size:13px;line-height:1.7;color:#76563f}.close{position:absolute;right:12px;top:12px;border:0;border-radius:50%;width:36px;height:36px;background:var(--cream);font-size:21px;color:var(--ink)}.details{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}.detail{padding:11px;background:#f3dfc2;border-radius:10px;font-size:10px;color:#76563f}.detail b{display:block;font-size:12px;color:var(--ink);margin-top:4px}.notice{font-size:11px;color:#92745b;margin-top:12px;line-height:1.6}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr .65fr;gap:15px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.container{width:calc(100% - 28px)}.nav{height:63px}.menu{display:block}.links{display:none;position:absolute;top:63px;left:0;right:0;background:var(--ink);padding:20px;flex-direction:column;align-items:flex-start}.links.open{display:flex}.hero{padding:48px 0 34px}.hero-grid{grid-template-columns:1fr}.hero-art{height:190px}.parcel{transform:scale(.82) rotate(-5deg)}h1{font-size:43px}.section{padding:43px 0}.section-head{align-items:flex-start;flex-direction:column}.grid{gap:10px;grid-template-columns:1fr 1fr}.cover{height:125px}.info{padding:11px}.info h3{font-size:14px}.desc{font-size:10px;min-height:45px}.chip{font-size:9px;padding:5px 6px}.download{padding:8px;font-size:10px}.size{font-size:9px}.about{grid-template-columns:1fr}.details{grid-template-columns:1fr 1fr}.foot{align-items:flex-start;flex-direction:column}}
+
+.project-progress{margin:12px 0;font-size:11px;color:var(--muted)}.project-progress progress{display:block;width:100%;height:9px;accent-color:var(--earth);margin-top:5px}
+</style>
+<meta name="description" content="rumahkardus. — Independent game porting and static recompilation projects.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+</head>
+<body>
+<header><div class="container nav">
+<a class="brand" href="#home"><span class="mark">⌂</span><span>rumahkardus.</span></a>
+<button class="menu" id="menu" aria-label="Buka menu">☰</button>
+<nav class="links" id="links"><a href="#home">Home</a><a href="#catalog">Projects</a><a href="#about">About</a><a href="#catalog">Browse Projects ↗</a></nav>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="container hero-grid">
+<div><span class="eyebrow">📦 INDEPENDENT GAME PORTING</span><h1>Old games. New homes.</h1><p>Selamat datang di rumahkardus. Proyek independen yang mengeksplorasi reverse engineering, static recompilation, dan porting game klasik ke platform modern.</p><div class="hero-actions"><a class="btn gold" href="#catalog">Explore Projects ↘</a><a class="btn outline" href="#about">About rumahkardus.</a></div></div>
+<div class="hero-art"><div class="parcel"></div><div class="parcel-label">rumahkardus.<small>GAMES INSIDE</small></div></div>
+</div></section>
+<section class="section" id="catalog"><div class="container">
+<div class="section-head"><div><div class="kicker">THE PROJECT LIBRARY</div><h2>Our projects.</h2><p class="sub">Ikuti perkembangan port Android dan eksperimen recompilation kami.</p></div><span class="chip" id="count">Memuat proyek…</span></div>
+<div class="toolbar"><input class="field search" id="search" type="search" placeholder="⌕  Cari proyek..." aria-label="Cari proyek"><select class="field" id="genre"><option value="">Semua genre</option></select><select class="field" id="category"><option value="">Semua status</option><option>Early Alpha</option><option>On Hold</option></select><select class="field" id="sort"><option value="newest">Terbaru</option><option value="az">Nama A–Z</option></select></div>
+<div class="grid" id="games"><div class="state">Sedang memuat proyek…</div></div>
+<div class="about" id="about">
+<div class="about-card"><div>🎮</div><b>Discover</b><p>Eksplorasi port game klasik yang dikembangkan oleh rumahkardus.</p></div>
+<div class="about-card"><div>📥</div><b>Development</b><p>Ikuti status, platform target, dan catatan kompatibilitas setiap proyek.</p></div>
+<div class="about-card"><div>🤎</div><b>Share responsibly</b><p>Proyek ini tidak berafiliasi dengan pemilik game. Hak cipta tetap milik pemegang hak masing-masing.</p></div>
+</div>
+<p class="notice">Tidak ada file game atau BIOS proprietary yang disediakan. Rilis hanya akan tersedia apabila distribusinya diizinkan.</p>
+</div></section>
+</main>
+<footer><div class="container"><div class="foot"><a class="brand" href="#home"><span class="mark">⌂</span><span>rumahkardus.</span></a><div class="footlinks"><a href="#about">About Us</a><a href="#catalog">Projects</a></div></div><div class="copy">Copyright © 2026 rumahkardus. Old games. New homes.</div></div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detail game"><div class="modal-card"><button class="close" id="close" aria-label="Tutup">×</button><div class="modal-cover" id="modalCover"></div><div class="modal-body" id="modalBody"></div></div></div>
+<script>
+let games = [];
+let loadState = "loading";
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function safeUrl(value){
+ try { const u = new URL(value); return u.protocol === "https:" ? u.href : ""; }
+ catch { return ""; }
+}
+function cover(g){
+ const url = safeUrl(g.cover_url);
+ return url ? `<img src="${esc(url)}" alt="Cover ${esc(g.name)}" loading="lazy">` : `<div class="placeholder">${esc(g.name)}<br><small style="font:700 8px 'DM Sans';letter-spacing:2px">RUMAHKARDUS.</small></div>`;
+}
+function platform(g){return [g.source_platform,g.target_platform].filter(Boolean).join(" → ") || "—";}
+function progress(g){
+ const n = g.progress;
+ return Number.isInteger(n) && n>=0 && n<=100 ? `<div class="project-progress">Development estimate · ${n}%<progress value="${n}" max="100" aria-label="Development progress"></progress></div>` : '<div class="project-progress">Progress not specified</div>';
+}
+function render(){
+ if(loadState!=="ready") return;
+ const q=$("search").value.trim().toLowerCase(), ge=$("genre").value, ca=$("category").value, so=$("sort").value;
+ const arr=games.filter(g=>[g.name,g.description,g.project_code].join(" ").toLowerCase().includes(q)&&(!ge||g.genre===ge)&&(!ca||g.status===ca));
+ if(so==="az") arr.sort((a,b)=>a.name.localeCompare(b.name));
+ else arr.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+ $("count").textContent=arr.length+" projects";
+ $("games").innerHTML=arr.length?arr.map(g=>`<article class="game"><div class="cover">${cover(g)}<span class="tag">${esc(g.status||"Project")}</span></div><div class="info"><h3>${esc(g.name)}</h3><p class="desc">${esc(g.description||"Belum ada deskripsi.")}</p><div class="chips"><span class="chip">${esc(g.genre||"Other")}</span><span class="chip">${esc(platform(g))}</span><span class="chip">${esc(g.version||"—")}</span></div>${progress(g)}<div class="bottom"><span class="size">${esc(g.project_code||"—")}</span><button class="download" data-id="${esc(g.id)}">Details ↗</button></div></div></article>`).join(""):`<div class="state">${games.length?"Belum ada proyek yang cocok.":"Belum ada proyek yang dipublikasikan."}</div>`;
+ $("games").querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>details(b.dataset.id)));
+}
+function refreshFilter(id,key,label){
+ const keep=$(id).value, arr=[...new Set(games.map(g=>g[key]).filter(Boolean))].sort();
+ $(id).innerHTML=`<option value="">${label}</option>`+arr.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
+ $(id).value=arr.includes(keep)?keep:"";
+}
+function details(id){
+ const g=games.find(x=>String(x.id)===String(id));if(!g)return;
+ const repo=safeUrl(g.github_url), release=safeUrl(g.download_url);
+ $("modalCover").innerHTML=cover(g);
+ $("modalBody").innerHTML=`<div class="kicker">PROJECT DETAILS</div><h2>${esc(g.name)}</h2><p>${esc(g.description||"Belum ada deskripsi.")}</p>${progress(g)}<div class="details">${[["Project ID",g.project_code],["Status",g.status],["Genre",g.genre],["Platform",platform(g)],["Versi",g.version],["Minimum Android",g.android_version],["Architecture",g.architecture]].map(([label,value])=>`<div class="detail">${label}<b>${esc(value||"Belum dicantumkan")}</b></div>`).join("")}</div>${repo?`<a class="btn outline" href="${esc(repo)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a> `:""}${release?`<a class="btn gold" href="${esc(release)}" target="_blank" rel="noopener noreferrer">View release ↗</a>`:'<p class="notice">Belum ada release publik.</p>'}<p class="notice">Proyek eksperimen independen; bukan rilis resmi dari pemilik game.</p>`;
+ $("modal").classList.add("show");
+}
+$("close").addEventListener("click",() => $("modal").classList.remove("show"));
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
+["search","genre","category","sort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
+$("menu").addEventListener("click",()=>$("links").classList.toggle("open"));
+$("links").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("links").classList.remove("open")));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("show")});
+async function loadProjects(){
+ try {
+  const {data,error}=await db.from("projects").select("id,project_code,name,description,genre,source_platform,target_platform,version,status,progress,android_version,architecture,cover_url,github_url,download_url,created_at").eq("published",true).order("created_at",{ascending:false});
+  if(error) throw error;
+  games=data||[];
+  loadState="ready";
+  refreshFilter("genre","genre","Semua genre");
+  refreshFilter("category","status","Semua status");
+  render();
+ } catch(error){
+  console.error("Failed to load projects:",error);
+  loadState="error";
+  $("count").textContent="Tidak terhubung";
+  $("games").innerHTML='<div class="state">Katalog gagal dimuat. Periksa koneksi atau muat ulang halaman.</div>';
+ }
+}
+loadProjects();
+</script>
+</body>
+</html>
