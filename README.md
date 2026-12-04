@@ -1,2 +1,2 @@
 # rumahkardus-web
-Official website of rumahkardus. — Old games. New homes.
+Official website of rumahkardus. — Old games, New homes.
