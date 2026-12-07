@@ -495,6 +495,168 @@ rkPanel.querySelector('#rkUpload').onclick = () => task(async () => {
   }
 });
 
+// RK-UPLOADER-V2
+function installUploader(form, isRelease) {
+  const download = form.elements.namedItem('download_url');
+  const version = form.elements.namedItem('version');
+
+  const panel = document.createElement('section');
+  panel.className = 'full';
+  panel.style.cssText =
+    'padding:16px;border:1px solid var(--line);border-radius:12px';
+
+  panel.innerHTML = `
+    <h3>📦 APK Release Uploader</h3>
+    <p class="hint">APK / ZIP / EXE — Maximum 95 MB</p>
+    <input type="file" accept=".apk,.zip,.exe">
+    <div class="actions">
+      <button type="button" class="primary">
+        Upload & Publish
+      </button>
+    </div>
+    <progress hidden style="width:100%;margin-top:12px"></progress>
+    <p class="hint" role="status"></p>
+  `;
+
+  download.closest('label').after(panel);
+
+  const input = panel.querySelector('input');
+  const upload = panel.querySelector('button');
+  const progress = panel.querySelector('progress');
+  const status = panel.querySelector('[role="status"]');
+
+  function getCode() {
+    return isRelease
+      ? projects.find(p =>
+          p.id === form.elements.project_id.value
+        )?.project_code
+      : form.elements.project_code.value.trim();
+  }
+
+  form.addEventListener('reset', () => {
+    input.value = '';
+    status.textContent = '';
+    progress.hidden = true;
+  });
+
+  upload.onclick = () => task(async () => {
+    try {
+      if (!adminId)
+        throw new Error('Admin login required.');
+
+      const file = input.files[0];
+
+      if (!file)
+        throw new Error('Choose a file first.');
+
+      if (file.size === 0 || file.size > 95000000)
+        throw new Error('Maximum file size: 95 MB.');
+
+      const code = getCode();
+      const ver = version.value.trim();
+
+      if (!code || !ver)
+        throw new Error('Select project and enter version.');
+
+      const filename = file.name.replace(
+        /[^a-zA-Z0-9._-]/g, '-'
+      );
+
+      const tag = `${code}-${ver}`.replace(
+        /[^a-zA-Z0-9._-]/g, '-'
+      );
+
+      if (!/^[a-zA-Z0-9._-]{1,100}$/.test(tag))
+        throw new Error('Invalid release tag.');
+
+      if (!/^[a-zA-Z0-9._-]{1,180}\.(apk|zip|exe)$/i.test(filename))
+        throw new Error('Invalid filename.');
+
+      if (!confirm(
+        'Publish ' + filename +
+        ' publicly? Only upload authorized files.'
+      )) return;
+
+      const uid = adminId;
+      const currentId = isRelease ? releaseId : projectId;
+      const {data, error} = await db.auth.getSession();
+
+      if (error || !data?.session?.access_token ||
+          data.session.user.id !== uid)
+        throw new Error('Invalid session.');
+
+      const url = new URL(
+        'https://rumahkardus-uploader.alfianrizqial.workers.dev/upload'
+      );
+
+      url.searchParams.set('tag', tag);
+      url.searchParams.set('filename', filename);
+
+      progress.hidden = false;
+      input.disabled = true;
+      status.textContent = 'Uploading file...';
+
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Authorization':
+            'Bearer ' + data.session.access_token,
+          'Content-Type': 'application/octet-stream',
+          'X-File-Size': String(file.size)
+        },
+        body: file
+      });
+
+      const raw = await response.text();
+
+      if (!response.ok)
+        throw new Error(
+          'HTTP ' + response.status + ': ' + raw.slice(0, 500)
+        );
+
+      const result = JSON.parse(raw);
+
+      if (!result.success || !result.download_url)
+        throw new Error('Upload failed.');
+
+      const link = new URL(result.download_url);
+
+      if (link.origin !== 'https://github.com' ||
+          !link.pathname.toLowerCase().startsWith(
+            '/alfiangallagher/rumahkardus-releases/releases/download/'
+          ))
+        throw new Error('Unexpected download URL.');
+
+      if (adminId !== uid ||
+          currentId !== (isRelease ? releaseId : projectId) ||
+          getCode() !== code ||
+          version.value.trim() !== ver) {
+        status.textContent =
+          'Published. Copy URL manually: ' + link.href;
+        return;
+      }
+
+      download.value = link.href;
+      status.textContent = 'Upload successful! Click Save.';
+      input.value = '';
+
+      say('Release uploaded successfully.', 'ok');
+
+    } catch (error) {
+      status.textContent = error.message;
+      say(error.message, 'error');
+    } finally {
+      progress.hidden = true;
+      input.disabled = false;
+    }
+  });
+}
+
+installUploader(pf, false);
+installUploader(rf, true);
+
+// END RK-UPLOADER-V2
+
  return {init,isBusy:()=>busy,translate:()=>{translateRoot(root);if(adminId){draw();$('projectHeading').textContent=projectId?t('Edit')+' '+(projects.find(p=>p.id===projectId)?.project_code||''):t('New project');$('logHeading').textContent=logId?t('Edit devlog'):t('New devlog');}},clear:showLogin};
 })();
 let portalClosing=false;
