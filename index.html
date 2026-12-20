@@ -61,10 +61,12 @@
   .genre-menu{max-height:48vh}
 }
 
+.project-shortcuts{display:flex;align-items:center;gap:8px 13px;flex-wrap:wrap;margin:0 0 18px;font-size:12px;color:var(--muted)}.project-shortcuts>a{color:#8b6038;font-weight:700;text-decoration:underline;text-underline-offset:3px}.project-shortcuts>a:hover{color:var(--ink)}a.download{display:inline-flex;align-items:center;justify-content:center;min-height:40px}
 </style>
 <meta content="rumahkardus. — Independent PC and console game porting and static recompilation. Windows PC first, Android next." name="description"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
+<script src="./project-routes.js"></script>
 <link href="https://alfiangallagher.github.io/rumahkardus-web/" rel="canonical"/>
 <link href="./favicon.png" rel="icon" sizes="96x96" type="image/png"/>
 <link rel="manifest" href="./manifest.webmanifest"/>
@@ -114,6 +116,7 @@
   <div class="genre-menu" id="sortMenu" role="listbox" aria-label="Urutkan" hidden></div>
   <select class="genre-native" id="sort" aria-hidden="true" tabindex="-1"><option value="newest">Terbaru</option><option value="az">Nama A–Z</option></select>
 </div></div>
+<nav class="project-shortcuts" aria-label="Project pages"><span data-t="Project pages">Project pages</span><a href="./p3precomp/">P3PRecomp ↗</a><a href="./assassinscreed/">Assassin’s Creed ↗</a><a href="./fifastreet/">FIFA Street ↗</a></nav>
 <div class="grid" id="games"><div class="state"><span data-t="Sedang memuat proyek…">Sedang memuat proyek…</span></div></div>
 </div></section><div class="container editorial"><section aria-labelledby="devlog-title" class="devlog-section" id="devlogs"><div class="container">
 <div class="section-head"><div><div class="kicker"><span data-t="FROM THE WORKBENCH">FROM THE WORKBENCH</span></div><h2 id="devlog-title"><span data-t="Development logs.">Development logs.</span></h2><p class="sub"><span data-t="Catatan pengembangan, changelog, dan kabar terbaru dari rumahkardus.">Catatan pengembangan, changelog, dan kabar terbaru dari rumahkardus.</span></p></div><span aria-live="polite" class="chip" id="devlog-count"><span data-t="Loading…">Loading…</span></span></div>
@@ -136,6 +139,7 @@ Object.assign(translations,{"Media manager": ["Media manager", "Pengelola media"
 Object.assign(translations,{"Releases": ["Releases", "Rilis", "リリース"], "Release history": ["Release history", "Riwayat rilis", "リリース履歴"], "New release": ["New release", "Rilis baru", "新規リリース"], "Edit release": ["Edit release", "Edit rilis", "リリースを編集"], "Save release": ["Save release", "Simpan rilis", "リリースを保存"], "Release saved.": ["Release saved.", "Rilis disimpan.", "リリースを保存しました。"], "Release visibility updated.": ["Release visibility updated.", "Visibilitas rilis diperbarui.", "公開設定を更新しました。"], "No releases yet.": ["No releases yet.", "Belum ada rilis.", "リリースはまだありません。"], "Changelog": ["Changelog", "Catatan perubahan", "変更履歴"], "Release channel": ["Release channel", "Jenis rilis", "リリース種別"], "Stable": ["Stable", "Stabil", "安定版"], "Preview": ["Preview", "Pratinjau", "プレビュー"], "Experimental": ["Experimental", "Eksperimental", "実験版"], "Select project": ["Select project", "Pilih proyek", "プロジェクトを選択"], "Release history unavailable.": ["Release history unavailable.", "Riwayat rilis tidak dapat dimuat.", "リリース履歴を取得できません。"], "Release manager unavailable. Check the database migration.": ["Release manager unavailable. Check the database migration.", "Pengelola rilis tidak tersedia. Periksa migrasi database.", "リリース管理を利用できません。DB移行を確認してください。"], "Publish only files you have permission to distribute.": ["Publish only files you have permission to distribute.", "Publikasikan hanya file yang diizinkan untuk didistribusikan.", "配布許可のあるファイルのみ公開してください。"], "Related devlogs and releases will also be deleted.": ["Related devlogs and releases will also be deleted.", "Devlog dan rilis terkait juga akan dihapus.", "関連する開発日誌とリリースも削除されます。"], "Release requires a project, version, title, changelog and HTTPS URL.": ["Release requires a project, version, title, changelog and HTTPS URL.", "Rilis membutuhkan proyek, versi, judul, changelog dan URL HTTPS.", "プロジェクト、バージョン、タイトル、変更履歴、HTTPS URLが必要です。"]});
 Object.assign(translations,{"Content translations": ["Content translations", "Terjemahan konten", "コンテンツ翻訳"], "Original text is the fallback. Optional translations below.": ["Original text is the fallback. Optional translations below.", "Teks asli dipakai jika terjemahan kosong. Terjemahan berikut opsional.", "翻訳が空欄の場合は原文を表示します。翻訳は任意です。"], "Project name — Indonesia": ["Project name — Indonesia", "Nama proyek — Indonesia", "プロジェクト名 — Indonesia"], "Project name — 日本語 (Special)": ["Project name — 日本語 (Special)", "Nama proyek — 日本語 (Special)", "プロジェクト名 — 日本語 (Special)"], "Description — Indonesia": ["Description — Indonesia", "Deskripsi — Indonesia", "説明 — Indonesia"], "Description — 日本語 (Special)": ["Description — 日本語 (Special)", "Deskripsi — 日本語 (Special)", "説明 — 日本語 (Special)"], "Title — Indonesia": ["Title — Indonesia", "Judul — Indonesia", "タイトル — Indonesia"], "Title — 日本語 (Special)": ["Title — 日本語 (Special)", "Judul — 日本語 (Special)", "タイトル — 日本語 (Special)"], "Content — Indonesia": ["Content — Indonesia", "Isi — Indonesia", "本文 — Indonesia"], "Content — 日本語 (Special)": ["Content — 日本語 (Special)", "Isi — 日本語 (Special)", "本文 — 日本語 (Special)"], "Changelog — Indonesia": ["Changelog — Indonesia", "Catatan perubahan — Indonesia", "変更履歴 — Indonesia"], "Changelog — 日本語 (Special)": ["Changelog — 日本語 (Special)", "Catatan perubahan — 日本語 (Special)", "変更履歴 — 日本語 (Special)"]});
 Object.assign(translations,{"Racing": ["Racing", "Balap", "レース"], "Survival Horror": ["Survival Horror", "Horor Survival", "サバイバルホラー"], "Horror": ["Horror", "Horor", "ホラー"], "Other": ["Other", "Lainnya", "その他"]});
+Object.assign(translations,{"Project pages":["Project pages","Halaman proyek","プロジェクトページ"],"View project ↗":["View project ↗","Lihat proyek ↗","プロジェクトを見る ↗"]});
 let language='en';try{const saved=localStorage.getItem('rk-language');if(['en','id','ja'].includes(saved))language=saved;}catch{}
 const t=k=>(Object.hasOwn(translations,k)?translations[k][['en','id','ja'].indexOf(language)]:k);
 function localized(row,field){const value=language==='en'?row[field]:row[field+'_'+language];return typeof value==='string'&&value.trim()?value:row[field];}
@@ -162,6 +166,10 @@ function progress(g){
 }
 // Multi-select filter state (empty set = "All").
 const selGenres=new Set(), selStatuses=new Set();
+function projectAction(g){
+ const href=window.RKProjectRoutes.href(g,games);
+ return href ? `<a class="download" href="${esc(href)}">${esc(t("View project ↗"))}</a>` : `<button class="download" data-id="${esc(g.id)}">${t("Details ↗")}</button>`;
+}
 function render(){
  if(loadState!=="ready") return;
  const q=$("search").value.trim().toLowerCase(), so=$("sort").value;
@@ -169,7 +177,7 @@ function render(){
  if(so==="az") arr.sort((a,b)=>String(localized(a,"name")||"").localeCompare(String(localized(b,"name")||""),language));
  else arr.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
  $("count").textContent=arr.length+" "+t("projects");
- $("games").innerHTML=arr.length?arr.map(g=>`<article class="game"><div class="cover">${cover(g)}<span class="tag">${esc(t(g.status||"Project"))}</span></div><div class="info"><h3>${esc(localized(g,"name"))}</h3><p class="desc">${esc(localized(g,"description")||t("Belum ada deskripsi."))}</p><div class="chips">${(splitGenres(g.genre).length?splitGenres(g.genre):[t("Other")]).map(genre=>`<span class="chip">${esc(t(genre))}</span>`).join("")}<span class="chip">${esc(platform(g))}</span><span class="chip">${esc(g.version||"—")}</span></div>${progress(g)}<div class="bottom"><span class="size">${esc(g.project_code||"—")}</span><button class="download" data-id="${esc(g.id)}">${t("Details ↗")}</button></div></div></article>`).join(""):`<div class="state">${t(games.length?"Belum ada proyek yang cocok.":"Belum ada proyek yang dipublikasikan.")}</div>`;
+ $("games").innerHTML=arr.length?arr.map(g=>`<article class="game"><div class="cover">${cover(g)}<span class="tag">${esc(t(g.status||"Project"))}</span></div><div class="info"><h3>${esc(localized(g,"name"))}</h3><p class="desc">${esc(localized(g,"description")||t("Belum ada deskripsi."))}</p><div class="chips">${(splitGenres(g.genre).length?splitGenres(g.genre):[t("Other")]).map(genre=>`<span class="chip">${esc(t(genre))}</span>`).join("")}<span class="chip">${esc(platform(g))}</span><span class="chip">${esc(g.version||"—")}</span></div>${progress(g)}<div class="bottom"><span class="size">${esc(g.project_code||"—")}</span>${projectAction(g)}</div></div></article>`).join(""):`<div class="state">${t(games.length?"Belum ada proyek yang cocok.":"Belum ada proyek yang dipublikasikan.")}</div>`;
  $("games").querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>details(b.dataset.id)));
  const cards=[...$("games").querySelectorAll(".game")];
  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
